@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Traductor en vivo: traducción simultánea en Android</title>
+<meta name="description" content="Traductor instantáneo y gratuito para Android: vídeos y audios del móvil, micrófono del móvil, de auriculares Bluetooth o por cable. Con Gemini, GPT o sin conexión.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://rafaelreyescarmona.github.io/TraductorEnVivo/">
+<link rel="icon" href="img/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Traductor en vivo">
+<meta property="og:description" content="Oye y lee en tu idioma mientras otros hablan en el suyo. App gratuita para Android.">
+<meta property="og:url" content="https://rafaelreyescarmona.github.io/TraductorEnVivo/">
+<meta property="og:image" content="https://rafaelreyescarmona.github.io/TraductorEnVivo/img/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="hero">
+  <nav class="wrap" aria-label="Principal">
+    <a class="brand" href="#"><img src="img/icon.png" width="36" height="36" alt="">Traductor en vivo</a>
+    <div class="links">
+      <a href="#fuentes">Qué traduce</a>
+      <a href="#video">Vídeos</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#instalar">Instalar</a>
+      <a href="#versiones">Versiones</a>
+    </div>
+  </nav>
+  <div class="wrap intro">
+    <div>
+      <h1><span>Hablan en su idioma.</span> <span>Lo oyes en el tuyo.</span></h1>
+      <p class="lead">Traductor instantáneo para Android. Escucha lo que suena en el móvil o lo que capta un micrófono, y te lo dice y te lo escribe en tu idioma mientras siguen hablando. Es gratis y también funciona sin conexión.</p>
+      <div class="get">
+        <a class="btn" href="https://github.com/RafaelReyesCarmona/TraductorEnVivo/releases/latest/download/traductor-en-vivo.apk">Descargar para Android</a>
+        <p>Versión 1.13, 61 MB. Android 10 o posterior.</p>
+      </div>
+    </div>
+    <div class="reader" id="reader" role="img" aria-label="Pantalla de lectura: arriba, la traducción al español en letra grande; debajo, el original en inglés">
+      <div class="said" aria-hidden="true"><p id="to">Buenos días, gracias por venir. ¿Empezamos por el presupuesto?</p></div>
+      <div class="heard" aria-hidden="true"><p id="from">Good morning, thanks for coming. Shall we start with the budget?</p></div>
+    </div>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="wrap sources" id="fuentes">
+    <h2>Traduce al instante lo que suena y lo que se dice</h2>
+    <ul>
+      <li>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="4" width="24" height="40" rx="5"/><path d="M20 17v14l11-7z"/></svg>
+        <h3>Vídeos y audios del móvil</h3>
+        <p>Lo que reproduce otra app, grabado o en directo: vídeos, radio, pódcast o clases.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="17" y="4" width="14" height="25" rx="7"/><path d="M9 23c0 9 6 14 15 14s15-5 15-14M24 37v7"/></svg>
+        <h3>Micrófono del móvil</h3>
+        <p>Una conversación, una charla o una televisión. Basta con dejar el móvil cerca.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 32v-6a17 17 0 0 1 34 0v6"/><rect x="5" y="28" width="9" height="15" rx="3"/><rect x="34" y="28" width="9" height="15" rx="3"/></svg>
+        <h3>Auriculares Bluetooth</h3>
+        <p>Con su propio micrófono y sin sacar el móvil, si la otra persona está cerca.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M20 4h8v9h-8zM17 13h14v15H17zM24 28v7c0 5 5 8 10 8M20 19h8"/></svg>
+        <h3>Micrófono por cable</h3>
+        <p>De solapa o de mesa, conectado al jack de 3,5 mm o al USB-C.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="real" id="video">
+    <div class="wrap">
+      <h2>Dos vídeos en otro idioma, seguidos en español</h2>
+      <p class="intro-real">Grabado con un móvil, en una sola toma cada uno. El vídeo sigue en una ventana pequeña mientras la app dice la traducción y muestra los dos textos.</p>
+      <article>
+        <video id="aleman" controls playsinline preload="metadata" poster="img/video-aleman.webp" width="480" height="848" aria-label="Un móvil traduce un vídeo en alemán: arriba el texto en español y debajo el original">
+          <source src="uso-aleman.mp4" type="video/mp4">
+        </video>
+        <div>
+          <h3>Del alemán al español</h3>
+          <p>Un reportaje sobre el clima, desde los ajustes hasta la pantalla de lectura.</p>
+          <ol class="moments">
+            <li><button type="button" data-video="aleman" data-t="0"><b>0:00</b> Los ajustes, con el alemán elegido y el volumen del original</button></li>
+            <li><button type="button" data-video="aleman" data-t="6"><b>0:06</b> Lectura en los dos idiomas</button></li>
+            <li><button type="button" data-video="aleman" data-t="21"><b>0:21</b> La franja del borde abre el menú y detiene la traducción</button></li>
+            <li><button type="button" data-video="aleman" data-t="28"><b>0:28</b> Se activa otra vez y vuelve a traducir</button></li>
+          </ol>
+          <p class="credit">Vídeo traducido: <a href="https://commons.wikimedia.org/wiki/File:Die_wichtigsten_Klimafaktoren_(ZDF,_Terra_X)_720p_50FPS.webm">Die wichtigsten Klimafaktoren</a>, ZDF/Terra X/Story House Productions/Gruppe 5/Luise Wagner, Jonas Sichert, Andreas Hougardy, Rudi Kirschen, <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>. Fragmento grabado en la pantalla de un móvil, con la traducción de la app.</p>
+        </div>
+      </article>
+      <article>
+        <video id="ingles" controls playsinline preload="metadata" poster="img/video-ingles.webp" width="480" height="856" aria-label="Un móvil traduce un vídeo en inglés: arriba el texto en español y debajo el original">
+          <source src="uso-ingles.mp4" type="video/mp4">
+        </video>
+        <div>
+          <h3>Del inglés al español</h3>
+          <p>Astronautas de la NASA cuentan cómo empezaron. Cambia quien habla y la traducción sigue.</p>
+          <ol class="moments">
+            <li><button type="button" data-video="ingles" data-t="0"><b>0:00</b> La presentadora hace una pregunta</button></li>
+            <li><button type="button" data-video="ingles" data-t="13"><b>0:13</b> Un toque muestra los botones Detener y Salir</button></li>
+            <li><button type="button" data-video="ingles" data-t="33"><b>0:33</b> El menú de la franja, con el volumen del original</button></li>
+            <li><button type="button" data-video="ingles" data-t="37"><b>0:37</b> Se activa otra vez y vuelve a traducir</button></li>
+          </ol>
+          <p class="credit">Vídeo traducido: <a href="https://commons.wikimedia.org/wiki/File:The_Color_of_Space_-_A_NASA_Documentary_Showcasing_the_Stories_of_Black_Astronauts.webm">The Color of Space</a>, NASA, dominio público en Estados Unidos. Fragmento grabado en la pantalla de un móvil, con la traducción de la app.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="uses">
+    <div class="wrap">
+      <h2>Para una charla, para un vídeo o para leer sin tocar el móvil</h2>
+      <div class="use">
+        <figure class="phone"><img loading="lazy" src="img/conversacion.webp" width="780" height="1600" alt="Pantalla principal con la traducción al español, el original en inglés y el botón Detener grabación"></figure>
+        <div>
+          <h3>Conversaciones</h3>
+          <p>Deja el móvil cerca de quien habla y escucha la traducción en los auriculares. También puedes usar el micrófono de los auriculares o uno por cable, en el jack o el USB-C.</p>
+          <p>Con <b>Grabar</b> guardas el audio original, el traducido y el texto de los dos idiomas. Pide permiso antes a las demás personas.</p>
+        </div>
+      </div>
+      <div class="use flip">
+        <figure class="phone"><img loading="lazy" src="img/flotante.webp" width="780" height="1600" alt="Ajustes del botón flotante: escuchar este móvil o el micrófono, idiomas y volumen del original"></figure>
+        <div>
+          <h3>Vídeos y otras apps</h3>
+          <p>El botón flotante traduce lo que suena en el móvil, grabado o en directo. Se puede arrastrar a cualquier sitio o esconder en una franja en el borde.</p>
+          <p>El volumen del original se baja aparte, para oír bien la traducción. Algunas apps, como las de vídeo de pago, no permiten que se capture su sonido.</p>
+        </div>
+      </div>
+      <div class="use">
+        <figure class="phone dark"><img loading="lazy" src="img/lectura.webp" width="780" height="1600" alt="Pantalla de lectura negra, con la traducción en blanco y el original en verde"></figure>
+        <div>
+          <h3>Pantalla de lectura</h3>
+          <p>Fondo negro y letra grande, con los dos idiomas a la vista. No se apaga mientras traduce y gasta poco en pantallas OLED.</p>
+          <p>El tamaño de la letra, el brillo y el original se eligen en los ajustes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap services" id="servicios">
+    <div class="head">
+      <h2>Tres servicios para traducir, uno de ellos sin conexión</h2>
+      <p>Cambias de uno a otro en los ajustes. Los servicios en línea entienden mejor. El del móvil no necesita internet ni clave, y el audio no sale del teléfono.</p>
+    </div>
+    <div class="scroll" tabindex="0" role="region" aria-label="Comparación de servicios">
+      <table>
+        <thead><tr><th scope="col"><span class="hide">Característica</span></th><th scope="col">Gemini 4 Live Translate</th><th scope="col">GPT Realtime Translate</th><th scope="col">En este móvil</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Internet</th><td>Sí</td><td>Sí</td><td>Solo para descargar los modelos</td></tr>
+          <tr><th scope="row">Clave API</th><td><a href="https://aistudio.google.com/apikey">De Google</a></td><td><a href="https://platform.openai.com/api-keys">De OpenAI</a></td><td>No hace falta</td></tr>
+          <tr><th scope="row">Traduce a</th><td>78 idiomas</td><td>13 idiomas</td><td>59 idiomas</td></tr>
+          <tr><th scope="row">Idioma de quien habla</th><td>Se elige o lo detecta</td><td>Lo detecta</td><td>28 idiomas; se elige o lo detecta</td></tr>
+          <tr><th scope="row">Quién recibe el audio</th><td>Google</td><td>OpenAI</td><td>Nadie</td></tr>
+          <tr><th scope="row">Coste</th><td>El que fije Google</td><td>El que fije OpenAI</td><td>Ninguno</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="local">
+      <div>
+        <h3>Sin conexión: descarga los archivos una vez y listo</h3>
+        <p>La app te dice qué falta para tus idiomas y lo descarga con un botón. De inglés a español son unos 92 MB. Después ya no necesita internet.</p>
+        <p>La traducción suena con la voz de tu móvil o con una de Piper, que se elige y se instala desde la app: 175 voces en 42 idiomas, ordenadas por idioma y género.</p>
+        <p>Español, inglés, francés y alemán usan un modelo ligero. Los demás idiomas y la detección automática necesitan 475 MB y un móvil con 6 GB de memoria o más.</p>
+      </div>
+      <figure class="phone"><img loading="lazy" src="img/sin-conexion.webp" width="780" height="1600" alt="Ajustes con el servicio En este móvil, sin conexión, listo para traducir de inglés a español"></figure>
+      <figure class="phone"><img loading="lazy" src="img/voces.webp" width="780" height="1600" alt="Lista de voces de Piper en español, agrupadas en femenino y masculino"></figure>
+    </div>
+  </section>
+
+  <section class="install" id="instalar">
+    <div class="wrap">
+      <h2>Instalarla lleva cuatro pasos</h2>
+      <ol class="steps">
+        <li><h3>Descarga la APK</h3><p>Abre esta página en el móvil y pulsa <a href="https://github.com/RafaelReyesCarmona/TraductorEnVivo/releases/latest/download/traductor-en-vivo.apk">Descargar para Android</a>.</p></li>
+        <li><h3>Permite la instalación</h3><p>La app no está en Google Play. Android te pedirá permiso para instalar desde el navegador, y puede avisar de que no conoce al desarrollador.</p></li>
+        <li><h3>Elige el servicio</h3><p>En <b>Ajustes</b>, pega tu clave de Google u OpenAI, o elige <b>En este móvil</b> y descarga lo necesario.</p></li>
+        <li><h3>Conecta los auriculares</h3><p>Elige los idiomas y pulsa <b>Empezar a traducir</b>. Para vídeos, abre <b>Botón flotante</b> en el menú.</p></li>
+      </ol>
+      <p class="note">Para actualizar, instala la versión nueva encima: se conservan los ajustes y las descargas.</p>
+    </div>
+  </section>
+
+  <section class="wrap privacy">
+    <h2>Qué pasa con lo que se oye</h2>
+    <dl>
+      <div><dt>Con Gemini o GPT</dt><dd>El audio va directamente de tu móvil a Google u OpenAI mientras la traducción está en marcha. No pasa por ningún otro servidor.</dd></div>
+      <div><dt>En este móvil</dt><dd>El audio y el texto no salen del teléfono. El traductor, ML Kit, envía a Google datos técnicos de uso, no lo que se dice.</dd></div>
+      <div><dt>Tus claves</dt><dd>Se guardan cifradas en el móvil y solo se envían a su servicio.</dd></div>
+      <div><dt>Las grabaciones</dt><dd>Quedan en las carpetas Music y Documents de tu móvil. El sonido de otras apps no se graba.</dd></div>
+    </dl>
+  </section>
+
+  <section class="history" id="versiones">
+    <div class="wrap">
+      <div class="head">
+        <h2>Versiones</h2>
+        <p>La descarga es siempre la más reciente. Las anteriores publicadas están en <a href="https://github.com/RafaelReyesCarmona/TraductorEnVivo/releases">GitHub</a>.</p>
+      </div>
+      <ol class="ledger">
+      <li id="v1.13">
+        <h3>1.13 <span>Actual</span></h3>
+        <time datetime="2026-12-30">30 de diciembre de 2026</time>
+        <ul><li>Contacto con el autor en la página de GitHub</li></ul>
+      </li>
+      <li id="v1.12">
+        <h3>1.12</h3>
+        <time datetime="2026-12-29">29 de diciembre de 2026</time>
+        <ul><li>Volumen del original en el botón flotante, también con el micrófono</li><li>Elección del micrófono en la pantalla del botón flotante</li></ul>
+      </li>
+      <li id="v1.11">
+        <h3>1.11</h3>
+        <time datetime="2026-12-29">29 de diciembre de 2026</time>
+        <ul><li>Botón para empezar y detener la grabación mientras se traduce</li></ul>
+      </li>
+      <li id="v1.10">
+        <h3>1.10</h3>
+        <time datetime="2026-12-29">29 de diciembre de 2026</time>
+        <ul><li>Micrófonos por cable, en el jack o en el USB-C</li><li>Botón flotante que se puede esconder en una franja al borde de la pantalla</li><li>El botón flotante recuerda su sitio y su menú se cierra al tocar fuera</li></ul>
+      </li>
+      <li id="v1.9">
+        <h3>1.9</h3>
+        <time datetime="2026-12-28">28 de diciembre de 2026</time>
+        <ul><li>Donaciones con la cantidad elegida en la app</li><li>«Vídeos y otras apps» pasa a llamarse «Botón flotante»</li></ul>
+      </li>
+      <li id="v1.8">
+        <h3>1.8</h3>
+        <time datetime="2026-12-28">28 de diciembre de 2026</time>
+        <ul><li>Botón para conseguir la clave API de cada servicio</li><li>Donaciones más sencillas: la cantidad se elige en PayPal</li></ul>
+      </li>
+      <li id="v1.7">
+        <h3>1.7</h3>
+        <time datetime="2026-12-28">28 de diciembre de 2026</time>
+        <ul><li>Voces de Piper: se eligen por versión, idioma y género, y se descargan desde la app</li><li>Donaciones corregidas</li><li>Icono con sombra</li></ul>
+      </li>
+      <li id="v1.6">
+        <h3>1.6</h3>
+        <time datetime="2026-12-28">28 de diciembre de 2026</time>
+        <ul><li>Menú rediseñado, con selector de tema claro y oscuro</li><li>Traducción de vídeos también por el altavoz del móvil</li><li>Donaciones voluntarias con PayPal</li></ul>
+      </li>
+      <li id="v1.5">
+        <h3>1.5</h3>
+        <time datetime="2026-12-28">28 de diciembre de 2026</time>
+        <ul><li>Traducción sin conexión más fluida cuando hablan sin pausas, como en las noticias</li><li>La voz del móvil se adapta al ritmo de quien habla</li></ul>
+      </li>
+      <li id="v1.4">
+        <h3>1.4</h3>
+        <time datetime="2026-12-28">28 de diciembre de 2026</time>
+        <ul><li>Traducción en el propio móvil, sin conexión ni clave API</li><li>Elección del motor de voz del móvil, también con voces de Piper</li></ul>
+      </li>
+      <li id="v1.3">
+        <h3>1.3</h3>
+        <time datetime="2026-12-28">28 de diciembre de 2026</time>
+        <ul><li>Volumen del audio original, en los ajustes y en el botón flotante</li></ul>
+      </li>
+      <li id="v1.2">
+        <h3>1.2</h3>
+        <time datetime="2026-12-27">27 de diciembre de 2026</time>
+        <ul><li>Traducción de vídeos y otras apps, con botón flotante</li><li>Menú lateral y página de información</li><li>Animación de arranque</li></ul>
+      </li>
+      <li id="v1.1">
+        <h3>1.1</h3>
+        <time datetime="2026-12-27">27 de diciembre de 2026</time>
+        <ul><li>Elección del idioma en el que hablan</li><li>Pantalla de lectura siempre encendida</li><li>Mejor escucha con los auriculares</li></ul>
+      </li>
+      <li id="v1.0">
+        <h3>1.0</h3>
+        <time datetime="2026-12-27">27 de diciembre de 2026</time>
+        <ul><li>Traducción en vivo con el micrófono de los auriculares o del móvil</li><li>Servicios de Gemini y OpenAI</li><li>Grabación y texto de la conversación</li></ul>
+      </li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="end">Pruébala en tu próxima conversación</p>
+    <div class="go">
+      <a class="btn" href="https://github.com/RafaelReyesCarmona/TraductorEnVivo/releases/latest/download/traductor-en-vivo.apk">Descargar para Android</a>
+      <a href="https://github.com/RafaelReyesCarmona/TraductorEnVivo/issues">Dudas, problemas o ideas</a>
+      <a href="https://paypal.me/recaf">Apoyar con una donación</a>
+    </div>
+    <p class="legal">Proyecto independiente, sin relación con Google, OpenAI, JBL, ZDF ni la NASA. La app usa <a href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx</a> (Apache 2.0), Silero VAD (MIT), ML Kit de Google, Kroko-ASR de Banafo (CC BY-SA) y Nemotron 3.5 de NVIDIA (OpenMDW 1.1). Cada voz de <a href="https://huggingface.co/rhasspy/piper-voices">Piper</a> tiene su propia licencia. Tipografías Red Hat (OFL 1.1). Desarrollada con ayuda de inteligencia artificial.</p>
+  </div>
+</footer>
+
+<script src="web.js"></script>
+</body>
+</html>
